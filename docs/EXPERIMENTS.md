@@ -465,5 +465,14 @@
   四条全部满足记为通过；任一条不满足记为失败，如实记录，不因结果不理想重跑。
 - 局限：单条问题、单次运行，只验证路径能走通，不评估回答质量。
 - 前提：脚本假设模型第 1 步会调用工具。若模型直接回答，trace 长度为 0，按标准记为失败，如实说明原因。
-- 结果：（运行后填写）
+- 结果：- 结果：
+  - status_is_max_steps: true
+  - trace_length_is_1: true
+  - final_call_without_tools: true
+  - answer_non_empty: true
+  - 第 4 条人工核对：（填写：通过 / 未通过，并附回答原文）
+  - passed: True（脚本判定；第 4 条以人工核对为准）
+  - 结果文件：agent/e2e_runs/e2e_20261128_155655_exp35.json
+  - 运行方式：docker compose exec web python -m agent.run_path_check（经 docker compose cp 复制进运行中的容器，哈希已核对）
+- 局限：单次运行；只证明路径能走通，不评估回答质量。
 
