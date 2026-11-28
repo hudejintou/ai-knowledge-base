@@ -2,13 +2,17 @@
 
 约定：
 - 工具的任何失败都转成结构化错误字典，作为 tool 消息回传给模型，不中断循环；
+- 模型调用失败不会抛出到循环外，而是以 status="model_error" 结束，并保留已有 trace；
 - trace 保存每一步的完整内容（工具参数、完整返回值），日志输出时再截断。
 """
 
 import json
+import logging
 import time
 
 from agent import config
+
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = (
     "你是一个助手。需要外部信息时调用工具。"
@@ -81,6 +85,7 @@ def run_agent(
     - done：模型给出最终回答
     - max_steps：步数用完，已撤掉工具做最后一次回答
     - timeout：整体超时，未再发起模型调用
+    - model_error：模型调用失败，answer 为 None，trace 保留失败前已完成的步骤
     """
     start = clock()
     messages = [
@@ -94,7 +99,13 @@ def run_agent(
         if clock() - start > overall_timeout:
             return _finish("timeout", None, trace)
 
-        msg = chat(messages, tools)
+        try:
+            msg = chat(messages, tools)
+        except Exception as exc:
+            # 只记录异常类型，不记录异常内容，避免 Key 或响应内容进入日志
+            logger.warning("第 %d 步模型调用失败：%s", step, type(exc).__name__)
+            return _finish("model_error", None, trace)
+
         if not msg.tool_calls:
             return _finish("done", msg.content, trace)
 
@@ -108,6 +119,11 @@ def run_agent(
 
     if clock() - start > overall_timeout:
         return _finish("timeout", None, trace)
+
     # 步数用完：撤掉工具，强制模型基于已有结果作答
-    msg = chat(messages, None)
+    try:
+        msg = chat(messages, None)
+    except Exception as exc:
+        logger.warning("最终回答的模型调用失败：%s", type(exc).__name__)
+        return _finish("model_error", None, trace)
     return _finish("max_steps", msg.content, trace)
