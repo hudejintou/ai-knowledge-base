@@ -470,8 +470,8 @@
   - trace_length_is_1: true
   - final_call_without_tools: true
   - answer_non_empty: true
-  - 第 4 条人工核对：（填写：通过 / 未通过，并附回答原文）
-  - passed: True（脚本判定；第 4 条以人工核对为准）
+  - 第 4 条人工核对：通过。回答原文为"北京现在的气温约为 2.7℃，天气较为寒冷。风力很小，风速仅 2.8 km/h，整体比较平静。出门建议穿好保暖衣物哦～"。
+  - 观察（不影响判定）：工具返回的 weather_code 为 1，未包含天气现象说明；回答中的"天气较为寒冷""整体比较平静"及穿衣建议超出工具返回的数据，属于推测性补充，与 README 已知限制一致。
   - 结果文件：agent/e2e_runs/e2e_20261128_155655_exp35.json
   - 运行方式：docker compose exec web python -m agent.run_path_check（经 docker compose cp 复制进运行中的容器，哈希已核对）
 - 局限：单次运行；只证明路径能走通，不评估回答质量。
