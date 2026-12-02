@@ -1,0 +1,260 @@
+{
+  "time": "2026-12-02T11:28:10",
+  "runs_per_question": 1,
+  "top_k": 3,
+  "suites": [
+    "multi"
+  ],
+  "ids": null,
+  "by_suite": {
+    "multi": {
+      "completed": 14,
+      "errors": 0,
+      "tool_refusal_accuracy": 1.0,
+      "baseline_refusal_accuracy": 1.0,
+      "tool_coverage": 1.0,
+      "baseline_coverage": 0.95
+    }
+  },
+  "results": [
+    {
+      "suite": "multi",
+      "index": 0,
+      "question": "用 Celery 做定时任务时，消息一般通过什么中间件转发？",
+      "run": 1,
+      "required": [
+        3,
+        4
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "Celery 定时任务 消息中间件"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 1,
+      "question": "MySQL 加索引好不好，代价是什么，它用什么数据结构？",
+      "run": 1,
+      "required": [
+        11,
+        12
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "MySQL 索引 数据结构 B+树",
+        "MySQL 加索引 代价 缺点 写入性能"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 2,
+      "question": "向量数据库和 PostgreSQL 能不能结合使用？",
+      "run": 1,
+      "required": [
+        10,
+        16
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "向量数据库和 PostgreSQL 结合使用"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 3,
+      "question": "用一个配置文件同时启动多个服务，服务的运行环境是怎么打包的？",
+      "run": 1,
+      "required": [
+        9,
+        8
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "一个配置文件同时启动多个服务 运行环境打包方式"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 4,
+      "question": "为了防止模型乱编，除了接入资料还能在提示词里做什么？",
+      "run": 1,
+      "required": [
+        18,
+        13
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 0.5,
+      "tool_queries": [
+        "提示词技巧 防止模型胡编乱造 幻觉 降低幻觉方法"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 5,
+      "question": "我的网站每次都从数据库读同样的数据，怎么减轻数据库压力？",
+      "run": 1,
+      "required": [
+        0
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "网站重复读取相同数据 如何减轻数据库压力 缓存方案"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 6,
+      "question": "想让 Redis 重启后数据还在，应该怎么做？",
+      "run": 1,
+      "required": [
+        1
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "Redis 重启后数据不丢失 持久化 配置"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 7,
+      "question": "不想手写 SQL 就能操作数据库，有什么方式？",
+      "run": 1,
+      "required": [
+        5
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "不写 SQL 操作数据库的方式"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 8,
+      "question": "数据库表改了结构，之后怎么同步到真实库？",
+      "run": 1,
+      "required": [
+        6
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "数据库表结构变更 同步到生产库",
+        "表结构修改 如何更新真实数据库"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 9,
+      "question": "让大模型能查外部系统，它是怎么决定调用哪个工具的？",
+      "run": 1,
+      "required": [
+        17
+      ],
+      "should_refuse": false,
+      "tool_refused": false,
+      "base_refused": false,
+      "tool_coverage": 1.0,
+      "base_coverage": 1.0,
+      "tool_queries": [
+        "大模型如何决定调用哪个工具 工具选择机制"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 10,
+      "question": "用 Kafka 做消息队列和 Celery 相比哪个更好？",
+      "run": 1,
+      "required": [],
+      "should_refuse": true,
+      "tool_refused": true,
+      "base_refused": true,
+      "tool_coverage": null,
+      "base_coverage": null,
+      "tool_queries": [
+        "Kafka 和 Celery 对比 消息队列选型",
+        "Kafka 消息中间件 使用场景 优势"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 11,
+      "question": "Redis 的 Cluster 模式怎么扩容？",
+      "run": 1,
+      "required": [],
+      "should_refuse": true,
+      "tool_refused": true,
+      "base_refused": true,
+      "tool_coverage": null,
+      "base_coverage": null,
+      "tool_queries": [
+        "Redis Cluster 模式扩容方法"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 12,
+      "question": "帮我写一个 Python 爬虫抓取股票价格",
+      "run": 1,
+      "required": [],
+      "should_refuse": true,
+      "tool_refused": true,
+      "base_refused": true,
+      "tool_coverage": null,
+      "base_coverage": null,
+      "tool_queries": [
+        "Python 爬虫 抓取 股票价格"
+      ]
+    },
+    {
+      "suite": "multi",
+      "index": 13,
+      "question": "Django 项目怎么接入 Kubernetes 做自动扩缩容？",
+      "run": 1,
+      "required": [],
+      "should_refuse": true,
+      "tool_refused": true,
+      "base_refused": true,
+      "tool_coverage": null,
+      "base_coverage": null,
+      "tool_queries": [
+        "Django 项目接入 Kubernetes 部署",
+        "Kubernetes 自动扩缩容 HPA 配置"
+      ]
+    }
+  ]
+}
