@@ -78,6 +78,7 @@ def run_agent(
     clock=time.monotonic,
     max_steps=config.MAX_STEPS,
     overall_timeout=config.OVERALL_TIMEOUT,
+    system_prompt=SYSTEM_PROMPT,
 ):
     """运行 Agent。返回 {"status", "answer", "trace"}。
 
@@ -89,7 +90,7 @@ def run_agent(
     """
     start = clock()
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": question},
     ]
     trace = []
@@ -127,3 +128,4 @@ def run_agent(
         logger.warning("最终回答的模型调用失败：%s", type(exc).__name__)
         return _finish("model_error", None, trace)
     return _finish("max_steps", msg.content, trace)
+    system_prompt=SYSTEM_PROMPT,
