@@ -537,6 +537,16 @@
 - 局限：单次运行；注入的是异常而非真实超时，只证明循环的处理路径，不证明真实超时的频率。
 - 结果：（运行后填写）
 - 运行前记录：首次尝试运行脚本时报 `UnboundLocalError`（`loop.py` 中 `system_prompt` 参数未加入 `run_agent` 签名），脚本未完成任何模型调用，未产生结果。修复为单独提交 `cb85939`（"补全 run_agent 的 system_prompt 参数"），修复后 Agent 单元测试 34 项通过，容器与本机哈希一致（`afcdf676…`）。判断标准未因此修改。
+- 结果：通过（脚本检查 5 项全部为 true，passed=True）
+  - status_is_model_error: true
+  - answer_is_none: true
+  - trace_length_is_1: true
+  - step1_tool_ok: true
+  - second_call_made: true
+  - 人工核对：结果文件中 trace 第 1 步为 get_weather {city: 北京}，返回 temperature_c 5.3、wind_kmh 2.1，为真实数据；status 为 model_error，answer 为 null。
+  - 结果文件：agent/e2e_runs/e2e_20261205_072914_exp39.json
+  - 观察：注入的 RuntimeError 被循环捕获，日志仅记录异常类型名；第 1 步工具调用完整保留在 trace 中。
+- 局限：注入的是异常而非真实超时；单次运行；只证明循环的处理路径。真实超时下的 trace 保留仍未在真实环境中验证（实验 36 的第 1 条失败发生在第 1 步，trace 为空）。
 
 ## 实验 40：系统提示词对照（预注册，运行前写定）
 

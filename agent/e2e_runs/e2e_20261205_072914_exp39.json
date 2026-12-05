@@ -1,0 +1,34 @@
+{
+  "experiment": 39,
+  "time": "2026-12-05T07:29:14",
+  "question": "北京现在多少度？",
+  "checks": {
+    "status_is_model_error": true,
+    "answer_is_none": true,
+    "trace_length_is_1": true,
+    "step1_tool_ok": true,
+    "second_call_made": true
+  },
+  "passed": true,
+  "status": "model_error",
+  "answer": null,
+  "trace": [
+    {
+      "step": 1,
+      "calls": [
+        {
+          "tool": "get_weather",
+          "args": {
+            "city": "北京"
+          },
+          "result": {
+            "city": "北京",
+            "temperature_c": 5.3,
+            "weather_code": 3,
+            "wind_kmh": 2.1
+          }
+        }
+      ]
+    }
+  ]
+}
