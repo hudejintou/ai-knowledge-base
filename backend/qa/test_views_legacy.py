@@ -1,13 +1,18 @@
 from unittest.mock import patch
 
 import fakeredis
-from django.test import TestCase
+from django.test import TestCase, Client, override_settings
 
 from qa.models import Document
 from qa.retrieval import retrieve_from_db, search_documents
 
+
+@override_settings(QA_API_KEY="test-key")
 class AskViewTests(TestCase):
     def setUp(self):
+        # 所有请求都带上正确的 API Key，否则会被鉴权拒绝（403）
+        self.client = Client(HTTP_X_API_KEY="test-key")
+
         # 接口测试换成 fakeredis，不连真实 Redis，每个测试一个新实例
         cache_patcher = patch("qa.cache.get_cache_client", return_value=fakeredis.FakeRedis())
         cache_patcher.start()
@@ -45,11 +50,13 @@ class AskViewTests(TestCase):
     def test_empty_question(self):
         resp = self.client.post("/api/ask/", {"question": "  "}, content_type="application/json")
         self.assertEqual(resp.status_code, 400)
+
     @patch("qa.views.QA_MODE", "baseline")
     @patch("qa.views.ask_with_db", return_value=(False, "基线回答"))
     def test_baseline_mode_dispatch(self, _mock):
         resp = self.client.post("/api/ask/", {"question": "怎么做缓存？"}, content_type="application/json")
         self.assertEqual(resp.json(), {"refused": False, "answer": "基线回答", "sources": []})
+
 
 class RetrieveFromDbTests(TestCase):
     def setUp(self):
@@ -68,6 +75,7 @@ class RetrieveFromDbTests(TestCase):
         Document.objects.create(content="尚未计算向量的文档", embedding=None)
         hits = retrieve_from_db([1.0, 0.0], top_k=5)
         self.assertNotIn("尚未计算向量的文档", [text for text, _ in hits])
+
     def test_search_documents_returns_doc_id(self):
         # 新接口必须带上块的 id，引用追溯依赖它
         hits = search_documents([1.0, 0.0], top_k=1)

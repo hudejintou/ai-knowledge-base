@@ -6,7 +6,7 @@
 
 from unittest.mock import MagicMock, patch
 
-from django.test import TestCase
+from django.test import TestCase, Client, override_settings
 from kombu.exceptions import OperationalError as BrokerError
 
 from qa.chunker import split_text
@@ -44,9 +44,11 @@ class ChunkerTests(TestCase):
         with self.assertRaises(ValueError):
             split_text("abc", size=10, overlap=10)
 
-
+@override_settings(QA_API_KEY="test-key")
 class DocumentCreateViewTests(TestCase):
     """测试 POST /api/documents/：校验、切块、投递任务、错误处理。"""
+    def setUp(self):
+        self.client = Client(HTTP_X_API_KEY="test-key")
 
     def _post(self, payload):
         return self.client.post("/api/documents/", payload, content_type="application/json")
@@ -126,9 +128,11 @@ class EmbedDocumentTaskTests(TestCase):
         self.assertEqual(embed_document_task.max_retries, 3)
         self.assertTrue(embed_document_task.retry_backoff)
 
-
+@override_settings(QA_API_KEY="test-key")
 class DocumentDetailViewTests(TestCase):
     """测试 GET /api/documents/<id>/：待处理、已完成、不存在、不泄露内容。"""
+    def setUp(self):
+        self.client = Client(HTTP_X_API_KEY="test-key")
 
     def test_pending_document_returns_pending(self):
         doc = Document.objects.create(content="还没有向量的文档")
@@ -156,10 +160,12 @@ class DocumentDetailViewTests(TestCase):
         self.assertNotIn("content", body)
         self.assertNotIn("embedding", body)
 
-
+@override_settings(QA_API_KEY="test-key")
 class DocumentDeleteTests(TestCase):
     """测试 DELETE 单块与批量删除：成功、404、400、缓存清理。"""
-
+    def setUp(self):
+        self.client = Client(HTTP_X_API_KEY="test-key")
+        
     def _delete_one(self, doc_id):
         return self.client.delete(f"/api/documents/{doc_id}/")
 

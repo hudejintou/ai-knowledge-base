@@ -149,3 +149,5 @@ LOGGING = {
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://127.0.0.1:6379/1")
 CELERY_RESULT_BACKEND = None  # 当前不需要保存任务结果
 CELERY_TASK_ACKS_LATE = True  # 任务执行完才确认，worker 中途崩溃时任务不丢失
+# 接口鉴权密钥：从 .env 读取，未设置时所有受保护接口都拒绝请求（fail closed）
+QA_API_KEY = os.getenv('QA_API_KEY', '')

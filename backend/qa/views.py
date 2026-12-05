@@ -20,6 +20,7 @@ from qa.agent import ask_with_tools
 from qa.config import QA_MODE
 from qa.service import ask_with_db
 from qa.cache import get_cached_answer, set_cached_answer
+from qa.auth import ApiKeyPermission
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +39,7 @@ def _error(http_status, message):
 
 class AskView(APIView):
     """POST /api/ask/  请求体：{"question": "..."}"""
-
+    permission_classes = [ApiKeyPermission]
     def post(self, request):
         question = (request.data.get("question") or "").strip()
         if not question:

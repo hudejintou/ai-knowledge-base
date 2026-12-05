@@ -19,6 +19,7 @@ from qa.cache import clear_answer_cache
 from qa.chunker import split_text
 from qa.models import Document
 from qa.tasks import embed_document_task
+from qa.auth import ApiKeyPermission
 
 logger = logging.getLogger(__name__)
 
@@ -31,7 +32,7 @@ class DocumentCreateView(APIView):
     - 400：content 为空、不是字符串。
     - 503：无法连接任务队列（Redis）。文档块已保存，ids 随响应返回，之后可用 backfill_embeddings 补算。
     """
-
+    permission_classes = [ApiKeyPermission]
     def post(self, request):
         content = request.data.get("content")
         # 类型和空白都要检查：非字符串或只有空格的内容都拒绝
@@ -61,7 +62,7 @@ class DocumentCreateView(APIView):
 
 class DocumentDetailView(APIView):
     """/api/documents/<id>/：GET 查询状态，DELETE 删除单块。"""
-
+    permission_classes = [ApiKeyPermission]
     def get(self, request, doc_id):
         """查询单块入库状态，不返回正文和向量。
 
