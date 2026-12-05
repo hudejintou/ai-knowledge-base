@@ -489,7 +489,7 @@
 | 3 读文件 | done | read_file | 复述 notes.txt 的两条内容，与文件一致 |
 | 4 火星城 | done | get_weather | 回答称"查询了天气数据库"，实际调用的是 Open-Meteo 接口，措辞不准确；trace 待核对 |
 
-- 与实验 34 的差异：第 1 条由 done 变为 model_error。实验 34 之后 loop.py 已加入 model_error 处理（commit 912f1e4），所以同样的超时现在会返回 model_error，而不是中断进程。
+- 与实验 34 的差异：第 1 条由 done 变为 model_error。实验 34 之后，loop.py 已加入 model_error 处理（commit 912f1e4），同样的超时现在会返回 model_error，而不是中断进程。
 - 未验证：第 1 条 trace 为空，因此"模型调用失败时保留已完成的步骤"在真实环境中仍未验证，只有单元测试覆盖。
 - 待办：核对第 4 条 trace 中 get_weather 的返回值，应为 city_not_found。
 - 判定：本次为复跑观察，不作通过或失败判定。
