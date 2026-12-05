@@ -478,7 +478,7 @@
 ## 实验 36：Agent 端到端复跑观察（非预注册，仅记录）
 
 - 运行时间：2026-12-01 15:24（时间戳 20261201_152448）
-- 结果文件：agent/e2e_runs/e2e_20261201_152448_q{1..4}.json（需先用 docker compose cp 拷回本机）
+- 结果文件：agent/e2e_runs/e2e_20261201_152448_q{1..4}.json
 - 配置：与实验 34 相同（glm-5.3-flash，步数 5，整体超时 60 秒，单次模型调用超时 20 秒），脚本 agent/run_e2e.py，同样 4 条问题，每条一次运行。
 - 结果：
 
@@ -489,30 +489,24 @@
 | 3 读文件 | done | read_file | 复述 notes.txt 的两条内容，与文件一致 |
 | 4 火星城 | done | get_weather | 回答称"查询了天气数据库"，实际调用的是 Open-Meteo 接口，措辞不准确；trace 待核对 |
 
-- 与实验 34 的差异：第 1 条由 done 变为 model_error。实验 34 之后，loop.py 已加入 model_error 处理（commit 912f1e4），同样的超时现在会返回 model_error，而不是中断进程。
+- 与实验 34 的差异：第 1 条由 done 变为 model_error。实验 34 之后，loop.py 已加入 model_error 处理（commit 912f1e4），同样的超时现在返回 model_error，而不是中断进程。
 - 未验证：第 1 条 trace 为空，因此"模型调用失败时保留已完成的步骤"在真实环境中仍未验证，只有单元测试覆盖。
 - 待办：核对第 4 条 trace 中 get_weather 的返回值，应为 city_not_found。
 - 判定：本次为复跑观察，不作通过或失败判定。
 - 局限：单次运行；4 条问题；超时原因未确认，可能是网络抖动。
-## 实验 36：Agent 端到端复跑观察（非预注册，仅记录）
 
-- 运行时间：2026-12-01 15:24（时间戳 20261201_152448）
-- 结果文件：agent/e2e_runs/e2e_20261201_152448_q{1..4}.json（需先用 docker compose cp 拷回本机）
-- 配置：与实验 34 相同（glm-5.3-flash，步数 5，整体超时 60 秒，单次模型调用超时 20 秒），脚本 agent/run_e2e.py，同样 4 条问题，每条一次运行。
-- 结果：
+## 实验 37：eval 套件复跑（容错版 eval_tools，--runs 1）
 
-| 条目 | status | 工具调用 | 观察 |
-|---|---|---|---|
-| 1 北京天气 | model_error | 无（trace 为空） | 第 1 步模型调用 APITimeoutError，answer 为 null |
-| 2 计算 | done | calculate | 回答 60，过程正确 |
-| 3 读文件 | done | read_file | 复述 notes.txt 的两条内容，与文件一致 |
-| 4 火星城 | done | get_weather | 回答称"查询了天气数据库"，实际调用的是 Open-Meteo 接口，措辞不准确；trace 待核对 |
+- 运行时间：2026-12-01 18:16（时间戳 20261201_181651）
+- 结果文件：evals/runs/tools_vs_baseline_v3_20261201_181651.json
+- 命令：docker compose exec web python manage.py eval_tools --suite eval --runs 1 2>&1 | tee /tmp/eval_eval.log
+- 代码版本：eval_tools.py 已改为容错版。单题异常只记录异常类型并继续，每题完成后增量写入结果文件。判定逻辑与此前版本相同。容器内哈希 3867fdfb…，与本机一致。
+- 注意：实验 25–33 所用的 eval_tools.py 哈希为 a4304539…。两个版本判定逻辑相同，但文件不同，不能用同一哈希比较。
+- 背景：同一命令之前在第 18 题因 ConnectTimeout 中断，结果未保存。本次运行前已确认 Mac 与容器的 TLS 握手正常（0.9–2.7 秒）。
+- 结果：完成 36 题，出错 0 题。拒答正确率：工具 1.0，基线 1.0。覆盖率：工具 1.0，基线 1.0。
+- 解读：eval 套件两种模式都已达到 36/36，本套件无法区分工具版与基线版。本次运行的价值在于验证容错版脚本能完整跑完。
+- 局限：单次运行；题集已多次用于调参，非盲测。
 
-- 与实验 34 的差异：第 1 条由 done 变为 model_error。实验 34 之后 loop.py 已加入 model_error 处理（commit 912f1e4），所以同样的超时现在会返回 model_error，而不是中断进程。
-- 未验证：第 1 条 trace 为空，因此"模型调用失败时保留已完成的步骤"在真实环境中仍未验证，只有单元测试覆盖。
-- 待办：核对第 4 条 trace 中 get_weather 的返回值，应为 city_not_found。
-- 判定：本次为复跑观察，不作通过或失败判定。
-- 局限：单次运行；4 条问题；超时原因未确认，可能是网络抖动。
 ## 实验 38：multi 套件复跑与漏检定位（容错版，--runs 1）
 
 - 运行时间：2026-12-02 11:28（时间戳 20261202_112810）
